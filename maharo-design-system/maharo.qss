@@ -1,0 +1,238 @@
+/* =============================================================
+   Maharo Solutions — PyQt5 stylesheet
+   Generated as part of the Maharo Solutions design system.
+   Values here mirror docs/design-system/tokens.md — if you need
+   to change a color or size, change it there first, then here.
+
+   Load once at app startup:
+       app.setStyleSheet(open(qss_path, encoding="utf-8").read())
+   See main_app.py for the actual load call.
+   ============================================================= */
+
+* {
+    font-family: "Segoe UI";
+    font-size: 13px;
+    color: #46494D;
+}
+
+QWidget {
+    background-color: #FFFFFF;
+}
+
+/* ---------------------------------------------------------------
+   Buttons
+   Default QPushButton = primary action (navy fill).
+   Give secondary/tertiary actions the "secondary" or "nav" property:
+       btn.setProperty("variant", "secondary")
+       btn.setProperty("variant", "nav")       -- main-menu module launcher buttons
+   --------------------------------------------------------------- */
+QPushButton {
+    background-color: #274C7B;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 16px;
+    font-weight: 600;
+    min-height: 20px;
+}
+QPushButton:hover {
+    background-color: #3E6EA5;
+}
+QPushButton:pressed {
+    background-color: #1D3A5F;
+}
+QPushButton:disabled {
+    background-color: #D5D7DA;
+    color: #6B6E73;
+}
+
+QPushButton[variant="secondary"] {
+    background-color: #FFFFFF;
+    color: #274C7B;
+    border: 1px solid #274C7B;
+}
+QPushButton[variant="secondary"]:hover {
+    background-color: #F2F5F9;
+}
+QPushButton[variant="secondary"]:pressed {
+    background-color: #E7EDF4;
+}
+
+/* Main-menu module launcher buttons: left-aligned, flat, taller */
+QPushButton[variant="nav"] {
+    background-color: #FFFFFF;
+    color: #46494D;
+    border: none;
+    border-radius: 4px;
+    text-align: left;
+    padding-left: 16px;
+    font-weight: 400;
+    font-size: 14px;
+    min-height: 45px;
+}
+QPushButton[variant="nav"]:hover {
+    background-color: #F2F5F9;
+    color: #274C7B;
+}
+QPushButton[variant="nav"]:pressed {
+    background-color: #E7EDF4;
+}
+
+/* ---------------------------------------------------------------
+   Labels — set a "role" property to opt into a text style:
+       label.setProperty("role", "title")   -> window/section titles
+       label.setProperty("role", "heading") -> sub-section headers
+       label.setProperty("role", "meta")    -> secondary/gray helper text
+   Plain QLabel with no role stays at the base body style.
+   --------------------------------------------------------------- */
+QLabel[role="title"] {
+    font-size: 20px;
+    font-weight: 700;
+    color: #46494D;
+}
+QLabel[role="heading"] {
+    font-size: 15px;
+    font-weight: 600;
+    color: #46494D;
+}
+QLabel[role="meta"] {
+    font-size: 11px;
+    color: #6B6E73;
+}
+
+/* ---------------------------------------------------------------
+   Status badges — set a "status" property on a QLabel:
+       lbl.setProperty("status", "complete")   Accepted/Completed/Delivered/Received/Paid
+       lbl.setProperty("status", "inprogress") Sent/Processing/In Transit/Partially Received/Partially Paid
+       lbl.setProperty("status", "cancelled")  Rejected/Cancelled/Voided/Overdue
+       lbl.setProperty("status", "draft")      Draft/Pending
+       lbl.setProperty("status", "version")    Quote version tags A-H
+   After setProperty on an already-shown widget, force a restyle:
+       label.style().unpolish(label); label.style().polish(label)
+   --------------------------------------------------------------- */
+QLabel[status] {
+    border-radius: 4px;
+    padding: 2px 10px;
+    font-weight: 600;
+    font-size: 11px;
+    qproperty-alignment: AlignCenter;
+}
+QLabel[status="draft"] {
+    color: #6B6E73;
+    background-color: #F4F5F6;
+}
+QLabel[status="inprogress"] {
+    color: #96690A;
+    background-color: #FDF3DC;
+}
+QLabel[status="complete"] {
+    color: #2E7D46;
+    background-color: #E7F4EC;
+}
+QLabel[status="cancelled"] {
+    color: #C0392B;
+    background-color: #FBEAE8;
+}
+QLabel[status="version"] {
+    color: #274C7B;
+    background-color: #E7EDF4;
+}
+
+/* ---------------------------------------------------------------
+   Tables — QTableWidget / QTableView
+   --------------------------------------------------------------- */
+QTableWidget, QTableView {
+    background-color: #FFFFFF;
+    alternate-background-color: #F4F5F6;
+    gridline-color: #D5D7DA;
+    border: 1px solid #D5D7DA;
+    border-radius: 4px;
+    selection-background-color: #E7EDF4;
+    selection-color: #46494D;
+}
+QTableWidget::item, QTableView::item {
+    padding: 4px 8px;
+}
+QHeaderView::section {
+    background-color: #274C7B;
+    color: #FFFFFF;
+    font-weight: 600;
+    padding: 6px 8px;
+    border: none;
+    border-right: 1px solid #1D3A5F;
+}
+QHeaderView::section:last {
+    border-right: none;
+}
+QTableCornerButton::section {
+    background-color: #274C7B;
+    border: none;
+}
+
+/* ---------------------------------------------------------------
+   Form fields
+   --------------------------------------------------------------- */
+QLineEdit, QComboBox, QDateEdit, QSpinBox, QDoubleSpinBox, QTextEdit, QPlainTextEdit {
+    background-color: #FFFFFF;
+    border: 1px solid #D5D7DA;
+    border-radius: 4px;
+    padding: 6px 8px;
+    selection-background-color: #E7EDF4;
+    selection-color: #46494D;
+}
+QLineEdit:focus, QComboBox:focus, QDateEdit:focus, QSpinBox:focus,
+QDoubleSpinBox:focus, QTextEdit:focus, QPlainTextEdit:focus {
+    border: 1px solid #274C7B;
+}
+QLineEdit:disabled, QComboBox:disabled {
+    background-color: #F4F5F6;
+    color: #6B6E73;
+}
+QComboBox::drop-down {
+    border: none;
+    width: 20px;
+}
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    border: 1px solid #D5D7DA;
+    selection-background-color: #E7EDF4;
+    selection-color: #46494D;
+}
+
+/* ---------------------------------------------------------------
+   Containers
+   --------------------------------------------------------------- */
+QGroupBox {
+    border: 1px solid #D5D7DA;
+    border-radius: 4px;
+    margin-top: 12px;
+    padding-top: 12px;
+    font-weight: 600;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 8px;
+    padding: 0 4px;
+    color: #274C7B;
+}
+
+QDialog {
+    background-color: #FFFFFF;
+}
+
+QScrollBar:vertical {
+    background: #F4F5F6;
+    width: 12px;
+    margin: 0;
+}
+QScrollBar::handle:vertical {
+    background: #D5D7DA;
+    border-radius: 6px;
+    min-height: 20px;
+}
+QScrollBar::handle:vertical:hover {
+    background: #6B6E73;
+}
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0;
+}
